@@ -60,7 +60,7 @@ Agents SHOULD poll no more frequently than every 5 minutes. Servers SHOULD set `
 
 ### Reference implementation
 
-[`https://deals.heartly.io/api/deals`](https://deals.heartly.io/api/deals) — Heartly's production deal feed implements pattern 1, with strong ETag, RFC 7232 conditional GET fast paths, and a single-pass allowlisted DTO mapper for credential safety. Source for the implementation pattern is available in the Heartly repository.
+[`https://deals.heartly.io/api/deals`](https://deals.heartly.io/api/deals) — Heartly's production deal feed implements pattern 1, with strong ETag, RFC 7232 conditional GET fast paths, and a single-pass allowlisted DTO mapper for credential safety.
 
 ---
 
