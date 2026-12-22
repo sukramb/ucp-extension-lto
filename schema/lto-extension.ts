@@ -266,8 +266,8 @@ export interface LtoOfferFeed {
 
 /**
  * Merchant manifest extension fragment. The merchant publishes their
- * UCP manifest at /.well-known/ucp-manifest.json and adds an `lto`
- * entry under `extensions` to signal support for this protocol.
+ * UCP manifest at /.well-known/ucp and adds an
+ * `io.heartly.lto` entry under `extensions` to signal support for this protocol.
  *
  * Implementations MAY support one or more of the three discovery
  * patterns. At least one MUST be specified.

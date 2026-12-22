@@ -4,6 +4,18 @@ All notable changes to the UCP-LTO Extension specification are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions.
 
+## [Unreleased]
+
+### Changed
+
+- Manifest key is now the reverse-domain `io.heartly.lto` instead of the bare `lto`, matching how UCP names capabilities
+- Manifest path is `/.well-known/ucp`, matching UCP
+
+### Fixed
+
+- Removed an incorrect merchant count from the README
+- Reference implementation links point to the endpoints that serve the LTO format, and name what Heartly does not implement yet (`supports_mcp` tool names, `pangv_reference_price`)
+
 ## [0.1.0] — 2026-05-21
 
 ### Added

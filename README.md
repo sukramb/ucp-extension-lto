@@ -134,13 +134,13 @@ See [`docs/discovery-patterns.md`](./docs/discovery-patterns.md) for the full sp
 
 ## Merchant manifest declaration
 
-A merchant signals support for the LTO Extension by extending their UCP manifest at `/.well-known/ucp-manifest.json`:
+A merchant signals support for the LTO Extension by extending their UCP manifest at `/.well-known/ucp`:
 
 ```json
 {
   "ucp_version": "2026-01",
   "extensions": {
-    "lto": {
+    "io.heartly.lto": {
       "version": "0.1",
       "feed_url": "https://merchant.com/.well-known/ucp-lto-offers.json",
       "supports_realtime": true,
@@ -154,11 +154,13 @@ A merchant signals support for the LTO Extension by extending their UCP manifest
 
 A production implementation of the LTO Extension runs at [Heartly](https://www.heartly.io):
 
-- **MCP server:** [`https://mcp.heartly.io/`](https://mcp.heartly.io/) — listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io) under `io.heartly/deals`
-- **Public deal feed:** [`https://deals.heartly.io/api/deals`](https://deals.heartly.io/api/deals) — implements pattern #1 (static well-known feed)
+- **Pattern #1, well-known feed:** [`https://www.heartly.io/.well-known/ucp-lto-offers.json`](https://www.heartly.io/.well-known/ucp-lto-offers.json)
+- **Pattern #2, live query API:** [`https://www.heartly.io/api/lto/offers`](https://www.heartly.io/api/lto/offers)
+- **Manifest:** [`https://www.heartly.io/.well-known/ucp`](https://www.heartly.io/.well-known/ucp)
+- **MCP server:** [`https://mcp.heartly.io/`](https://mcp.heartly.io/), listed in the [Official MCP Registry](https://registry.modelcontextprotocol.io) under `io.heartly/deals`. The tools are currently named `list_active_deals`, `search_deals_by_category`, and `get_deal_by_id`, so Heartly does not declare `supports_mcp` yet.
 - **Documentation:** [`heartly.io/developers/mcp`](https://www.heartly.io/developers/mcp)
 
-The reference implementation has run in production since May 2026 across 120+ DACH Shopify and WooCommerce merchants.
+Heartly serves Shopify and WooCommerce merchants. The feed lists only offers that are live at the time of the request, so it can be empty. `pangv_reference_price` is not filled in the feed yet.
 
 ## Examples
 
@@ -186,7 +188,7 @@ This is a public RFC. Feedback is welcome via:
 
 - **GitHub Issues** — open an issue in this repository for spec questions or proposed changes
 - **Pull Requests** — propose concrete spec edits via PR
-- **RFC discussion on the official UCP repository** — see the linked RFC issue [pending submission]
+- **RFC discussion on the official UCP repository** — related upstream proposals: [incentives (#1009)](https://github.com/Universal-Commerce-Protocol/ucp/issues/1009) and [`list_price` basis (#1132)](https://github.com/Universal-Commerce-Protocol/ucp/issues/1132)
 
 Topics where community input is especially valued:
 
@@ -199,7 +201,7 @@ Topics where community input is especially valued:
 
 - **v0.1 (current)** — initial draft, three discovery patterns, EU compliance hooks
 - **v0.2 (planned)** — feedback-driven revisions, additional `campaign_type` values, stock bucketing helpers
-- **v0.3** — formal RFC submission to the UCP working group
+- **v0.3** — align with the upstream UCP proposals
 
 ## Authors
 

@@ -60,7 +60,7 @@ Agents SHOULD poll no more frequently than every 5 minutes. Servers SHOULD set `
 
 ### Reference implementation
 
-[`https://deals.heartly.io/api/deals`](https://deals.heartly.io/api/deals) — Heartly's production deal feed implements pattern 1, with strong ETag, RFC 7232 conditional GET fast paths, and a single-pass allowlisted DTO mapper for credential safety.
+[`https://www.heartly.io/.well-known/ucp-lto-offers.json`](https://www.heartly.io/.well-known/ucp-lto-offers.json) — Heartly's production feed implements pattern 1, with strong ETag, RFC 7232 conditional GET fast paths, and a single-pass allowlisted DTO mapper for credential safety.
 
 ---
 
@@ -102,7 +102,7 @@ Pagination is OPTIONAL in v0.1 of this spec; implementations without pagination 
 
 ### Reference implementation
 
-The same Heartly endpoint at [`https://deals.heartly.io/api/deals`](https://deals.heartly.io/api/deals) doubles as a query API — filters are exposed via query params and applied server-side.
+[`https://www.heartly.io/api/lto/offers`](https://www.heartly.io/api/lto/offers) — Heartly's live query API. Filters are exposed via query params and applied server-side.
 
 ---
 
@@ -174,13 +174,13 @@ Implementations SHOULD list their MCP server in the [Official MCP Registry](http
 
 ### Reference implementation
 
-[`https://mcp.heartly.io/`](https://mcp.heartly.io/) — Heartly's production MCP server implements all three tools. Listed in the Official MCP Registry under `io.heartly/deals`. Public documentation at [`heartly.io/developers/mcp`](https://www.heartly.io/developers/mcp).
+[`https://mcp.heartly.io/`](https://mcp.heartly.io/) — Heartly's production MCP server offers the same three functions. The tools are currently named `list_active_deals`, `search_deals_by_category`, and `get_deal_by_id`, so Heartly does not declare `supports_mcp` yet. Listed in the Official MCP Registry under `io.heartly/deals`. Public documentation at [`heartly.io/developers/mcp`](https://www.heartly.io/developers/mcp).
 
 ---
 
 ## Merchant Manifest
 
-A merchant declares LTO support by extending their existing UCP manifest at `/.well-known/ucp-manifest.json`:
+A merchant declares LTO support by extending their existing UCP manifest at `/.well-known/ucp`:
 
 ```json
 {
@@ -190,7 +190,7 @@ A merchant declares LTO support by extending their existing UCP manifest at `/.w
     "name": "Merchant Example"
   },
   "extensions": {
-    "lto": {
+    "io.heartly.lto": {
       "version": "0.1",
       "feed_url": "https://merchant.example.com/.well-known/ucp-lto-offers.json",
       "supports_realtime": true,
@@ -222,9 +222,9 @@ A typical agent discovery flow:
 1. Agent receives a user query: *"Find me fashion deals ending soon in Germany."*
 2. Agent has a directory of LTO-compliant merchants (from the Official MCP Registry, from `agentic.json` aggregators, or from prior cached manifests)
 3. For each candidate merchant:
-   - Agent reads `/.well-known/ucp-manifest.json` (cached, refresh weekly)
-   - Agent checks `extensions.lto.supports_mcp` → if present, calls `list_active_offers({ country: "DE", category: "fashion", ending_within_hours: 24 })`
-   - Otherwise, agent falls back to the static feed at `extensions.lto.feed_url`
+   - Agent reads `/.well-known/ucp` (cached, refresh weekly)
+   - Agent checks `extensions["io.heartly.lto"].supports_mcp` → if present, calls `list_active_offers({ country: "DE", category: "fashion", ending_within_hours: 24 })`
+   - Otherwise, agent falls back to the static feed at `extensions["io.heartly.lto"].feed_url`
 4. Agent aggregates offers across merchants, applies its own ranking (using `urgency_flags`, `discount_pct`, `merchant_verified`), and surfaces the top results to the user
 
 The spec does not mandate aggregation logic — that is the agent's responsibility. The spec only ensures that the underlying data has the right shape for any reasonable aggregator to consume.
