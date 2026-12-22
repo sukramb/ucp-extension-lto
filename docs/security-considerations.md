@@ -52,7 +52,7 @@ The extension exposes promotional offer data publicly by design. The threats are
 - A DNS-based proof of merchant control (TXT record similar to the MCP Registry's DNS auth pattern)
 - A trusted aggregator's manual or automated verification process (e.g., Heartly's OAuth-verified Shopify/WooCommerce merchant set)
 
-**Implementer guidance for the v0.1 phase:** Until a federated trust authority emerges, implementations SHOULD treat `merchant_verified` as a *boolean indicator from a single aggregator*, not a global truth claim. Document your verification process in your discovery endpoint's `/.well-known/ucp-manifest.json` or in publicly accessible docs.
+**Implementer guidance for the v0.1 phase:** Until a federated trust authority emerges, implementations SHOULD treat `merchant_verified` as a *boolean indicator from a single aggregator*, not a global truth claim. Document your verification process in your discovery endpoint's `/.well-known/ucp` or in publicly accessible docs.
 
 ---
 
